@@ -30,3 +30,10 @@ Then build out the stacks using the given profiles:
 ```console
 $ AWS_CONFIG_FILE=aws_config stacker build
 ```
+
+## Implementation
+
+There's a few areas within Stacker that should be refactored to make this easy:
+
+1. **Remove the --region flag or replace it with a --default-profile flag**: The --region flag won't make a lot of sense in a profile world, but it might make sense to have a --default-profile flag, which would be used to specify the default profile when one isn't explicitly provided for a stack (and also as the profile to use for uploading to s3).
+2. **Refactor lookups/providers to support profiles**
