@@ -21,8 +21,10 @@ Then specify the profile to build a stack with:
 stacks:
   - name: vpc-east
     profile: prod-hot
+    class_path: blueprints.VPC
   - name: vpc-west
     profile: prod-cold
+    class_path: blueprints.VPC
 ```
 
 Then build out the stacks using the given profiles:
@@ -47,3 +49,9 @@ If you're building out stacks for cross region/account, you'll probably end up w
 ```console
 $ ./generate.py | stacker build prod.env
 ```
+
+The potentially annoying thing is that, in order for this to work, similar stacks in different profiles need to be named different, so that you can use `${output }` to reference the stack.
+
+**How should this work with xref?**
+
+I think, to start, xref should just use the default profile.
