@@ -37,3 +37,13 @@ There's a few areas within Stacker that should be refactored to make this easy:
 
 1. **Remove the --region flag or replace it with a --default-profile flag**: The --region flag won't make a lot of sense in a profile world, but it might make sense to have a --default-profile flag, which would be used to specify the default profile when one isn't explicitly provided for a stack (and also as the profile to use for uploading to s3).
 2. **Refactor lookups/providers to support profiles**
+
+## Questions
+
+**Helpers for building out cross profile config?**
+
+If you're building out stacks for cross region/account, you'll probably end up with a lot of duplication between stack configurations. I don't think we should try to support this in the yaml config, and instead people should pre-process their stacker config to generate it programmatically before piping it to stacker. Like:
+
+```console
+$ ./generate.py | stacker build prod.env
+```
