@@ -17,7 +17,7 @@ EOF
 
 Then specify the profile to build a stack with:
 
-```
+```yaml
 stacks:
   - name: vpc-east
     profile: prod@us-east-1
