@@ -13,7 +13,6 @@ role_arn = arn:aws:iam::1234:role/Stacker
 region = us-east-1
 role_arn = arn:aws:iam::1234:role/Stacker
 EOF
-$ export AWS_CONFIG_FILE=aws_config
 ```
 
 Then specify the profile to build a stack with:
@@ -24,4 +23,10 @@ stacks:
     profile: prod@us-east-1
   - name: vpc-west
     profile: prod@us-west-1
+```
+
+Then build out the stacks using the given profiles:
+
+```console
+$ AWS_CONFIG_FILE=aws_config stacker build
 ```
