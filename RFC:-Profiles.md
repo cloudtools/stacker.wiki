@@ -10,7 +10,7 @@ region = us-east-1
 role_arn = arn:aws:iam::1234:role/Stacker
 
 [profile prod-cold]
-region = us-east-1
+region = us-west-1
 role_arn = arn:aws:iam::1234:role/Stacker
 EOF
 ```
