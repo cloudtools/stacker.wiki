@@ -30,7 +30,7 @@ stacks:
 Then build out the stacks using the given profiles:
 
 ```console
-$ AWS_CONFIG_FILE=aws_config stacker build prod.env stacker.yaml
+$ AWS_CONFIG_FILE=.aws/config.prod stacker build prod.env stacker.yaml
 ```
 
 ## Implementation
