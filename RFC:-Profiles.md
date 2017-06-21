@@ -4,12 +4,12 @@ As an example, say you wanted to provision a set of stacks in both us-east-1 and
 
 
 ```console
-$ echo <<EOF > aws_config
-[profile prod-hot]
+$ echo <<EOF > .aws/config.prod
+[profile hot]
 region = us-east-1
 role_arn = arn:aws:iam::1234:role/Stacker
 
-[profile prod-cold]
+[profile cold]
 region = us-west-1
 role_arn = arn:aws:iam::1234:role/Stacker
 EOF
@@ -20,17 +20,17 @@ Then specify the profile to build a stack with:
 ```yaml
 stacks:
   - name: vpc-east
-    profile: prod-hot
+    profile: hot
     class_path: blueprints.VPC
   - name: vpc-west
-    profile: prod-cold
+    profile: cold
     class_path: blueprints.VPC
 ```
 
 Then build out the stacks using the given profiles:
 
 ```console
-$ AWS_CONFIG_FILE=aws_config stacker build
+$ AWS_CONFIG_FILE=aws_config stacker build prod.env stacker.yaml
 ```
 
 ## Implementation
